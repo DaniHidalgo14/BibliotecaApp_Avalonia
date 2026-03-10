@@ -5,16 +5,6 @@ Equivalente al enunciado de Python/Tkinter pero implementado con **Avalonia UI**
 
 ---
 
-## Requisitos
-
-| Herramienta | Versión mínima |
-|-------------|---------------|
-| .NET SDK    | 8.0           |
-| Rider       | 2023.3+       |
-| NuGet (automático) | — |
-
----
-
 ## Estructura del proyecto
 
 ```
