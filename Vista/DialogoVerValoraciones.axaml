@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="BibliotecaApp.Vista.DialogoVerValoraciones"
+        Title="Valoraciones" Width="620" Height="420"
+        WindowStartupLocation="CenterOwner">
+
+    <Border Padding="16">
+        <StackPanel Spacing="12">
+
+            <TextBlock Name="TxtTituloArticulo" FontSize="16" FontWeight="Bold"
+                       Foreground="#2C3E50" TextWrapping="Wrap"/>
+
+            <TextBlock Name="TxtMedia" FontSize="14" Foreground="#8E44AD"/>
+
+            <DataGrid Name="GridValoraciones"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      Height="260"
+                      CanUserSortColumns="True"
+                      GridLinesVisibility="Horizontal"
+                      HeadersVisibility="Column">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Usuario"
+                                        Binding="{Binding IdentificadorUsuario}"
+                                        Width="130"/>
+                    <DataGridTextColumn Header="Nota"
+                                        Binding="{Binding Nota, StringFormat={}{0:F1}}"
+                                        Width="70"/>
+                    <DataGridTextColumn Header="Comentario"
+                                        Binding="{Binding Comentario}"
+                                        Width="*"/>
+                    <DataGridTextColumn Header="Palabras clave"
+                                        Binding="{Binding PalabrasClave}"
+                                        Width="140"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <Button Name="BtnCerrar" Content="Cerrar"
+                    HorizontalAlignment="Right"
+                    Background="#95A5A6" Foreground="White"
+                    Padding="16,8" CornerRadius="4"/>
+
+        </StackPanel>
+    </Border>
+</Window>

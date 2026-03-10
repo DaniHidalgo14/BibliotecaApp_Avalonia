@@ -1,0 +1,20 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BibliotecaApp.Vista.VentanaConfirmacion"
+        Title="Confirmar" Width="360" Height="180"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Border Padding="20">
+        <StackPanel Spacing="16">
+            <TextBlock Name="TxtMensaje" TextWrapping="Wrap"
+                       FontSize="14" Foreground="#2C3E50"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+                <Button Name="BtnNo" Content="Cancelar"
+                        Background="#95A5A6" Foreground="White" Padding="14,8" CornerRadius="4"/>
+                <Button Name="BtnSi" Content="✅ Confirmar"
+                        Background="#E74C3C" Foreground="White" Padding="14,8" CornerRadius="4"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

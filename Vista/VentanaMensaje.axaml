@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BibliotecaApp.Vista.VentanaMensaje"
+        Title="Información" Width="360" Height="180"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Border Padding="20">
+        <StackPanel Spacing="16">
+            <TextBlock Name="TxtMensaje" TextWrapping="Wrap"
+                       FontSize="14" Foreground="#2C3E50"/>
+            <Button Name="BtnAceptar" Content="Aceptar"
+                    HorizontalAlignment="Right"
+                    Background="#3498DB" Foreground="White"
+                    Padding="16,8" CornerRadius="4"/>
+        </StackPanel>
+    </Border>
+</Window>

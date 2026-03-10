@@ -1,0 +1,152 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dg="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+        x:Class="BibliotecaApp.Vista.VentanaPrincipal"
+        Title="📚 Biblioteca - Gestión de Catálogo"
+        Width="1100" Height="700"
+        MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+
+        <!-- Barra superior -->
+        <Border DockPanel.Dock="Top"
+                Background="#2C3E50" Padding="16,10">
+            <DockPanel>
+                <TextBlock Text="📚 Biblioteca"
+                           Foreground="White" FontSize="20" FontWeight="Bold"
+                           VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Name="BtnExportarCSV" Content="📤 Exportar CSV"
+                            Background="#27AE60" Foreground="White"
+                            Padding="10,6" CornerRadius="4"/>
+                    <Button Name="BtnImportarCSV" Content="📥 Importar CSV"
+                            Background="#2980B9" Foreground="White"
+                            Padding="10,6" CornerRadius="4"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Panel de búsqueda -->
+        <Border DockPanel.Dock="Top"
+                Background="#ECF0F1" Padding="12,8"
+                BorderBrush="#BDC3C7" BorderThickness="0,0,0,1">
+            <WrapPanel Orientation="Horizontal" ItemWidth="180">
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Título:" FontSize="12" Foreground="#7F8C8D"/>
+                    <TextBox Name="TxtBuscarTitulo" Watermark="Buscar por título..."
+                             Width="200" Padding="6,4"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Autor:" FontSize="12" Foreground="#7F8C8D"/>
+                    <TextBox Name="TxtBuscarAutor" Watermark="Autor..."
+                             Width="160" Padding="6,4"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Año:" FontSize="12" Foreground="#7F8C8D"/>
+                    <TextBox Name="TxtBuscarAnio" Watermark="Ej: 2020"
+                             Width="90" Padding="6,4"/>
+                </StackPanel>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="Tipo:" FontSize="12" Foreground="#7F8C8D"/>
+                    <ComboBox Name="CbTipo" Width="130" Padding="6,4">
+                        <ComboBoxItem Content="Todos" IsSelected="True"/>
+                        <ComboBoxItem Content="Libro"/>
+                        <ComboBoxItem Content="Audiolibro"/>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Bottom" Margin="0,0,10,0">
+                    <Button Name="BtnBuscar" Content="🔍 Buscar"
+                            Background="#8E44AD" Foreground="White"
+                            Padding="12,6" CornerRadius="4" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Bottom">
+                    <Button Name="BtnLimpiarFiltros" Content="✕ Limpiar"
+                            Background="#95A5A6" Foreground="White"
+                            Padding="10,6" CornerRadius="4" Margin="0,4,0,0"/>
+                </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- Barra de acciones CRUD -->
+        <Border DockPanel.Dock="Top"
+                Background="#F8F9FA" Padding="12,8"
+                BorderBrush="#DEE2E6" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Name="BtnNuevoLibro" Content="➕ Nuevo Libro"
+                        Background="#E74C3C" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Button Name="BtnNuevoAudio" Content="🎧 Nuevo Audiolibro"
+                        Background="#E67E22" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Separator Width="1" Background="#DEE2E6" Margin="4,0"/>
+                <Button Name="BtnEditar" Content="✏️ Editar"
+                        Background="#3498DB" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Button Name="BtnEliminar" Content="🗑️ Eliminar"
+                        Background="#C0392B" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Separator Width="1" Background="#DEE2E6" Margin="4,0"/>
+                <Button Name="BtnPrestar" Content="📖 Prestar"
+                        Background="#16A085" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Button Name="BtnDevolver" Content="↩️ Devolver"
+                        Background="#1ABC9C" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Separator Width="1" Background="#DEE2E6" Margin="4,0"/>
+                <Button Name="BtnAnadirValoracion" Content="⭐ Añadir Valoración"
+                        Background="#F39C12" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+                <Button Name="BtnVerValoraciones" Content="📊 Ver Valoraciones"
+                        Background="#9B59B6" Foreground="White"
+                        Padding="10,6" CornerRadius="4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Barra de estado -->
+        <Border DockPanel.Dock="Bottom"
+                Background="#2C3E50" Padding="12,6">
+            <DockPanel>
+                <TextBlock Name="TxtEstado"
+                           Text="Listo" Foreground="#BDC3C7" FontSize="12"
+                           VerticalAlignment="Center"/>
+                <TextBlock Name="TxtContador"
+                           Text="0 artículos" Foreground="#BDC3C7" FontSize="12"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <!-- Tabla principal -->
+        <DataGrid Name="GridCatalogo"
+                  Margin="0"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Tipo"
+                                    Binding="{Binding TipoArticulo}" Width="100"/>
+                <DataGridTextColumn Header="Título"
+                                    Binding="{Binding Titulo}" Width="*"/>
+                <DataGridTextColumn Header="Autor"
+                                    Binding="{Binding AutorDisplay}" Width="160"/>
+                <DataGridTextColumn Header="Año"
+                                    Binding="{Binding Anio}" Width="60"/>
+                <DataGridTextColumn Header="F. Adquisición"
+                                    Binding="{Binding FechaAdquisicionDisplay}" Width="120"/>
+                <DataGridTextColumn Header="ISBN-10"
+                                    Binding="{Binding IsbnDisplay}" Width="110"/>
+                <DataGridTextColumn Header="Estado"
+                                    Binding="{Binding EstadoDisplay}" Width="120"/>
+                <DataGridTextColumn Header="⭐ Media"
+                                    Binding="{Binding MediaDisplay}" Width="80"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+    </DockPanel>
+</Window>

@@ -1,0 +1,48 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BibliotecaApp.Vista.DialogoValoracion"
+        Title="Añadir Valoración" Width="420" Height="340"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <Border Padding="20">
+        <StackPanel Spacing="12">
+
+            <TextBlock Name="TxtTituloArticulo" Text="Valorar: ..."
+                       FontSize="16" FontWeight="Bold" Foreground="#2C3E50"
+                       TextWrapping="Wrap"/>
+
+            <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="Usuario *:" VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1" Name="TxtUsuario" Margin="0,2"
+                         Watermark="Identificador de usuario"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="Nota * (0-10):" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="1" Grid.Column="1" Name="TxtNota" Margin="0,10,0,2"
+                         Watermark="Ej: 8.5"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Comentario:" VerticalAlignment="Top" Margin="0,10,0,0"/>
+                <TextBox Grid.Row="2" Grid.Column="1" Name="TxtComentario"
+                         Margin="0,10,0,2" Height="60"
+                         AcceptsReturn="True" TextWrapping="Wrap"/>
+
+                <TextBlock Grid.Row="3" Grid.Column="0" Text="Palabras clave:" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBox Grid.Row="3" Grid.Column="1" Name="TxtPalabrasClave"
+                         Margin="0,10,0,2" Watermark="Ej: drama, aventura"/>
+
+            </Grid>
+
+            <TextBlock Name="TxtError" Foreground="#E74C3C" FontSize="12"
+                       TextWrapping="Wrap" IsVisible="False"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10" Margin="0,8,0,0">
+                <Button Name="BtnCancelar" Content="Cancelar"
+                        Background="#95A5A6" Foreground="White" Padding="14,8" CornerRadius="4"/>
+                <Button Name="BtnGuardar" Content="⭐ Guardar"
+                        Background="#F39C12" Foreground="White" Padding="14,8" CornerRadius="4"/>
+            </StackPanel>
+
+        </StackPanel>
+    </Border>
+</Window>
